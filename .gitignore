@@ -67,3 +67,5 @@ keys/
 firebase.json
 
 firestore.rules
+
+.nvmrc

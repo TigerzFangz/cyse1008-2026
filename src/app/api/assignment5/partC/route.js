@@ -20,7 +20,7 @@ export async function GET() {
     const db = getDb();
 
     // TODO: change 'products' to 'vendors'
-    const snapshot = await db.collection('products').get();
+    const snapshot = await db.collection('vendors').get();
 
     const items = snapshot.docs.map((doc) => ({
       id: doc.id,
@@ -28,21 +28,19 @@ export async function GET() {
     }));
 
     // TODO: change this loop to count active vendors instead of stock/value
-    let totalStock = 0;
+    let activeCount = 0;
     for (const item of items) {
-      totalStock += Number(item.stock ?? 0);
+      if (item.isActive === true) {
+      activeCount += 1;
+      }
     }
 
     console.log(`[GET /api/assignment5/partC] found ${items.length} items`);
 
     return NextResponse.json({
       count: items.length,
-      totalStock,
-      // TODO: add an 'activeCount' field here
-      items: items.map((i) => ({
-        id:   i.id,
-        name: i.name || 'Untitled',
-      })),
+      activeCount,       // <-- add this line
+      items: items.map((i) => ({ id: i.id, name: i.name || 'Untitled' })),
     });
   } catch (error) {
     console.error('[GET /api/assignment5/partC] error =', error);
